@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0f5132" />
+  <meta name="description" content="दुकान के लिए टेली जैसा बिलिंग ऐप — सेल, परचेज, स्टॉक, पार्टी खाता, GST, डे-बुक और घर से ऑनलाइन व्यू। मोबाइल और कंप्यूटर दोनों पर चलता है।" />
+  <title>VyaparBook — दुकान बिलिंग व खाता ऐप (Tally-Style)</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="btnMobileMenu" type="button" aria-label="Menu">☰</button>
+      <button class="brand-btn" type="button" data-nav="home">
+        <span class="brand-logo">₹</span>
+        <span class="brand-info">
+          <span class="brand-name" id="topShopName">VyaparBook</span>
+          <span class="brand-sub" id="topShopSub">FY 2026-27 • Tally Billing</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <button class="pill-btn" id="btnSyncNow" type="button" title="ऑनलाइन सिंक / घर से डेटा लाएं">
+        <span class="sync-dot local" id="syncDot"></span>
+        <span id="syncLabel" class="hide-mobile">Local</span>
+      </button>
+      <button class="pill-btn" id="btnLangToggle" type="button" title="Language">हिं / En</button>
+      <button class="pill-btn amber hide-mobile" type="button" data-nav="sale">+ F8 सेल</button>
+      <a class="pill-btn hide-mobile" href="./bill.html" title="बिल मेकर खोलें">🧾 बिल मेकर</a>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="drawer-overlay no-print" id="drawerOverlay"></div>
+
+    <!-- Sidebar (Tally Gateway Menu) -->
+    <nav class="sidebar no-print" id="sidebar" aria-label="Main Menu">
+      <div class="sidebar-section-label" data-i18n="sec_gateway">गेटवे / मुख्य</div>
+      <button class="nav-item active" type="button" data-nav="home">
+        <span class="nav-item-left"><span class="nav-ico">🏠</span><span data-i18n="nav_home">डैशबोर्ड (Home)</span></span>
+        <span class="nav-key">H</span>
+      </button>
+
+      <div class="sidebar-section-label" data-i18n="sec_vouchers">वाउचर एंट्री</div>
+      <button class="nav-item" type="button" data-nav="sale">
+        <span class="nav-item-left"><span class="nav-ico">🟢</span><span data-i18n="nav_sale">सेल बिल (Sale)</span></span>
+        <span class="nav-key">F8</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="purchase">
+        <span class="nav-item-left"><span class="nav-ico">🔵</span><span data-i18n="nav_purchase">परचेज (Purchase)</span></span>
+        <span class="nav-key">F9</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="receipt">
+        <span class="nav-item-left"><span class="nav-ico">💰</span><span data-i18n="nav_receipt">रसीद (Receipt)</span></span>
+        <span class="nav-key">F6</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="payment">
+        <span class="nav-item-left"><span class="nav-ico">💸</span><span data-i18n="nav_payment">भुगतान (Payment)</span></span>
+        <span class="nav-key">F5</span>
+      </button>
+
+      <div class="sidebar-section-label" data-i18n="sec_books">बही-खाते व स्टॉक</div>
+      <button class="nav-item" type="button" data-nav="daybook">
+        <span class="nav-item-left"><span class="nav-ico">📒</span><span data-i18n="nav_daybook">डे-बुक (Day Book)</span></span>
+        <span class="nav-key">Alt+D</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="stock">
+        <span class="nav-item-left"><span class="nav-ico">📦</span><span data-i18n="nav_stock">स्टॉक / आइटम</span></span>
+        <span class="nav-key">Alt+I</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="parties">
+        <span class="nav-item-left"><span class="nav-ico">👥</span><span data-i18n="nav_parties">पार्टी खाता / लेजर</span></span>
+        <span class="nav-key">Alt+L</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="cashbank">
+        <span class="nav-item-left"><span class="nav-ico">🏦</span><span data-i18n="nav_cashbank">कैश / बैंक बुक</span></span>
+        <span class="nav-key">Alt+C</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="reports">
+        <span class="nav-item-left"><span class="nav-ico">📊</span><span data-i18n="nav_reports">रिपोर्ट्स व GST</span></span>
+        <span class="nav-key">Alt+R</span>
+      </button>
+
+      <div class="sidebar-section-label" data-i18n="sec_tools">टूल्स</div>
+      <a class="nav-item" href="./bill.html">
+        <span class="nav-item-left"><span class="nav-ico">🧾</span><span data-i18n="nav_billmaker">बिल मेकर (Print)</span></span>
+        <span class="nav-key">↗</span>
+      </a>
+      <button class="nav-item" type="button" data-nav="settings">
+        <span class="nav-item-left"><span class="nav-ico">⚙️</span><span data-i18n="nav_settings">सेटिंग्स व सिंक</span></span>
+        <span class="nav-key">S</span>
+      </button>
+
+      <div class="sidebar-footer">
+        <div><strong id="sideSyncStatus">ऑफ़लाइन तैयार</strong></div>
+        <div class="subtle" id="sideLastSync">कंप्यूटर व मोबाइल के लिए PWA</div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main" id="mainView">
+      <!-- Dynamically rendered by app.js -->
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav no-print" aria-label="Mobile Navigation">
+    <button class="bnav-btn active" type="button" data-nav="home">
+      <span class="bnav-ico">🏠</span><span>होम</span>
+    </button>
+    <button class="bnav-btn" type="button" data-nav="sale">
+      <span class="bnav-ico">🟢</span><span>सेल</span>
+    </button>
+    <button class="bnav-btn" type="button" data-nav="purchase">
+      <span class="bnav-ico">🔵</span><span>परचेज</span>
+    </button>
+    <button class="bnav-btn" type="button" data-nav="stock">
+      <span class="bnav-ico">📦</span><span>स्टॉक</span>
+    </button>
+    <button class="bnav-btn" type="button" data-nav="parties">
+      <span class="bnav-ico">👥</span><span>खाता</span>
+    </button>
+  </nav>
+
+  <!-- Generic Modal -->
+  <div class="modal-backdrop no-print" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="modalDialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Modal</h3>
+        <button class="modal-close" type="button" id="modalClose" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Dedicated Printable Area (only shown when printing an invoice/statement) -->
+  <div class="print-only" id="printArea"></div>
+
+  <!-- Toasts -->
+  <div class="toast-container no-print" id="toastContainer"></div>
+
+  <script src="./store.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

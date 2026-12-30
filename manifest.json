@@ -1,0 +1,37 @@
+{
+  "name": "VyaparBook — दुकान बिलिंग व खाता ऐप",
+  "short_name": "VyaparBook",
+  "description": "Tally-style billing, sales, purchase, stock, GST & ledger app for shopkeepers. Works offline on mobile & computer with cloud sync.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f5132",
+  "theme_color": "#0f5132",
+  "lang": "hi-IN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "नया सेल बिल (Sale)",
+      "short_name": "Sale",
+      "url": "./index.html#sale"
+    },
+    {
+      "name": "परचेज चढ़ाएं (Purchase)",
+      "short_name": "Purchase",
+      "url": "./index.html#purchase"
+    },
+    {
+      "name": "बिल मेकर (Bill Maker)",
+      "short_name": "Bill",
+      "url": "./bill.html"
+    }
+  ]
+}
